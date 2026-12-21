@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТИХИЙ САД — спа-салон</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo" data-page="home">
+                <span class="logo__mark">❋</span>
+                <span class="logo__text">ТИХИЙ САД</span>
+            </a>
+            <nav class="nav">
+                <a href="#" class="nav__link active" data-page="home">Главная</a>
+                <a href="#" class="nav__link" data-page="catalog">Процедуры</a>
+                <a href="#" class="nav__link" data-page="about">О нас</a>
+                <a href="#" class="nav__link" data-page="contacts">Контакты</a>
+            </nav>
+            <button class="profile-btn" id="profileBtn" title="Личный кабинет">👤</button>
+        </div>
+    </header>
+
+    <main id="app">
+        <section class="page active" id="page-home">
+            <div class="hero">
+                <div class="hero__marquee">
+                    <span>ДЫХАНИЕ · ТИШИНА · ТЕПЛО · КАМЕНЬ · ВОДА ·</span>
+                    <span>ДЫХАНИЕ · ТИШИНА · ТЕПЛО · КАМЕНЬ · ВОДА ·</span>
+                </div>
+                <div class="container hero__inner">
+                    <div class="hero__number">01</div>
+                    <h1 class="hero__title">Верни<br><em>себе</em> тишину</h1>
+                    <p class="hero__subtitle">Спа-салон, где время замедляется. Тёплый свет, прохлада камня, запах трав.
+                    </p>
+                    <button class="btn btn--ghost" data-page="catalog">
+                        <span>Открыть процедуры</span>
+                        <span class="btn__arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="container section">
+                <div class="section__head">
+                    <span class="section__index">02</span>
+                    <h2 class="section__title">Сейчас в <em>саду</em></h2>
+                </div>
+                <div class="asymmetric" id="popularGrid"></div>
+            </div>
+
+            <div class="container section section--features">
+                <div class="section__head">
+                    <span class="section__index">03</span>
+                    <h2 class="section__title">Почему <em>мы</em></h2>
+                </div>
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature__num">01</span>
+                        <h3>Тишина</h3>
+                        <p>Никакой суеты. Только ты и твоё дыхание.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature__num">02</span>
+                        <h3>Живые мастера</h3>
+                        <p>Каждый специалист — с опытом и душой.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature__num">03</span>
+                        <h3>Натуральное</h3>
+                        <p>Травы, масла, камень, вода — всё настоящее.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature__num">04</span>
+                        <h3>Отмена в один клик</h3>
+                        <p>Без звонков и скрытых условий.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section section--reviews">
+                <div class="section__head">
+                    <span class="section__index">04</span>
+                    <h2 class="section__title">Голоса <em>гостей</em></h2>
+                </div>
+                <div class="reviews">
+                    <div class="review">
+                        <p>«Впервые за долгое время место, где реально отдыхаешь. Всё продумано до мелочей.»</p>
+                        <div class="review__author">
+                            <img class="review__avatar" src="img/avatar-svetlana.jpg" alt="Мария">
+                            <div><strong>Светлана</strong><span>Москва</span></div>
+                        </div>
+                    </div>
+                    <div class="review">
+                        <p>«Записался за минуту, пришёл — и попал в другой мир. Спасибо!»</p>
+                        <div class="review__author">
+                            <img class="review__avatar" src="img/avatar-viktor.jpg" alt="Алексей">
+                            <div><strong>Виктор</strong><span>Петербург</span></div>
+                        </div>
+                    </div>
+                    <div class="review">
+                        <p>«Хожу каждую неделю. После процедур как будто заново родилась.»</p>
+                        <div class="review__author">
+                            <img class="review__avatar" src="img/avatar-olga.jpg" alt="Елена">
+                            <div><strong>Ольга</strong><span>Москва</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section section--cta">
+                <div class="cta">
+                    <span class="cta__index">05</span>
+                    <h2>Займи <em>своё место</em></h2>
+                    <p>Первое посещение — со скидкой 20%.</p>
+                    <button class="btn btn--solid" data-page="catalog">Записаться</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page-catalog">
+            <div class="container catalog">
+                <div class="section__head">
+                    <span class="section__index">02</span>
+                    <h1 class="section__title">Процедуры <em>сада</em></h1>
+                </div>
+                <div class="catalog__layout">
+                    <aside class="filters">
+                        <h3>Фильтры</h3>
+                        <div class="filter-group">
+                            <label>Тип процедуры</label>
+                            <div class="filter-checks" id="typeFilters"></div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Цена, ₽</label>
+                            <div class="filter-row">
+                                <input type="number" id="priceFrom" placeholder="От" min="0">
+                                <input type="number" id="priceTo" placeholder="До" min="0">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Длительность</label>
+                            <div class="filter-checks">
+                                <label><input type="checkbox" value="60"> До 60 мин</label>
+                                <label><input type="checkbox" value="90"> 60–90 мин</label>
+                                <label><input type="checkbox" value="120"> 90–120 мин</label>
+                                <label><input type="checkbox" value="999"> Более 120 мин</label>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Рейтинг</label>
+                            <div class="filter-checks">
+                                <label><input type="checkbox" value="4.5"> 4.5 и выше</label>
+                                <label><input type="checkbox" value="4.0"> 4.0 и выше</label>
+                                <label><input type="checkbox" value="3.5"> 3.5 и выше</label>
+                            </div>
+                        </div>
+                        <button class="btn btn--solid btn--full" id="applyFiltersBtn">Применить</button>
+                        <button class="btn btn--ghost btn--full" id="resetFiltersBtn"
+                            style="margin-top:10px">Сбросить</button>
+                    </aside>
+                    <div class="catalog__content">
+                        <div class="catalog__toolbar">
+                            <span id="resultsCount"></span>
+                            <select id="sortSelect">
+                                <option value="popular">По популярности</option>
+                                <option value="rating">По рейтингу</option>
+                                <option value="price">По цене</option>
+                            </select>
+                        </div>
+                        <div class="asymmetric" id="catalogGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page-service">
+            <div class="container" id="serviceDetail"></div>
+        </section>
+
+        <section class="page" id="page-about">
+            <div class="container section">
+                <div class="section__head">
+                    <span class="section__index">03</span>
+                    <h1 class="section__title">О <em>саде</em></h1>
+                </div>
+                <p class="about-text">ТИХИЙ САД — это не просто спа-салон. Это место, где можно выдохнуть. Мы собрали
+                    процедуры, которые возвращают телу лёгкость, а мыслям — тишину.</p>
+                <p class="about-text">Никакой суеты, навязчивых звонков и шаблонных программ. Только ты, мастер и время,
+                    которое замедляется.</p>
+            </div>
+        </section>
+
+        <section class="page" id="page-contacts">
+            <div class="container section">
+                <div class="section__head">
+                    <span class="section__index">04</span>
+                    <h1 class="section__title">Связаться <em>с нами</em></h1>
+                </div>
+                <div class="contacts">
+                    <div class="contacts__item"><span>Адрес</span><strong>Астрахань, ул. Куйбышева, 42</strong></div>
+                    <div class="contacts__item"><span>Телефон</span><strong>+7 (851) 123-45-67</strong></div>
+                    <div class="contacts__item"><span>Почта</span><strong>info@tihiy-sad.ru</strong></div>
+                    <div class="contacts__item"><span>Время</span><strong>Ежедневно, 9:00–21:00</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page-profile">
+            <div class="container section">
+                <div class="section__head">
+                    <span class="section__index">05</span>
+                    <h1 class="section__title">Личный <em>кабинет</em></h1>
+                </div>
+                <div class="profile">
+                    <div class="profile__tabs">
+                        <button class="tab active" data-tab="bookings">Мои записи</button>
+                        <button class="tab" data-tab="history">История</button>
+                        <button class="tab" data-tab="favorites">Избранное</button>
+                        <button class="tab" data-tab="settings">Настройки</button>
+                    </div>
+                    <div class="profile__content" id="profileContent"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div>
+                <div class="logo logo--footer">
+                    <span class="logo__mark">❋</span>
+                    <span class="logo__text">ТИХИЙ САД</span>
+                </div>
+                <p>Ваш надёжный партнёр в мире красоты и гармонии.</p>
+            </div>
+            <div>
+                <h4>Навигация</h4>
+                <a href="#" data-page="home">Главная</a>
+                <a href="#" data-page="catalog">Процедуры</a>
+                <a href="#" data-page="about">О нас</a>
+                <a href="#" data-page="contacts">Контакты</a>
+            </div>
+            <div>
+                <h4>Услуги</h4>
+                <a href="#" data-page="catalog">Массаж</a>
+                <a href="#" data-page="catalog">Спа-ритуалы</a>
+                <a href="#" data-page="catalog">Уход за лицом</a>
+                <a href="#" data-page="catalog">Ароматерапия</a>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <p>Астрахань, ул. Куйбышева, 42</p>
+                <p>+7 (851) 123-45-67</p>
+                <p>info@tihiy-sad.ru</p>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>© 2026 ТИХИЙ САД. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="bookingModal">
+        <div class="modal__content">
+            <button class="modal__close" id="modalClose">×</button>
+            <h2>Запись на процедуру</h2>
+            <div id="bookingStep"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal__content">
+            <button class="modal__close" id="authClose">×</button>
+            <h2 id="authTitle">Вход</h2>
+            <form id="authForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="authEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="authPassword" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn--solid btn--full">Войти</button>
+            </form>
+            <p class="auth-switch">Нет аккаунта? <a href="#" id="switchAuth">Зарегистрироваться</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
